@@ -2,6 +2,10 @@
 
 Diagrama de alto nível do ciclo de vida de um ataque de ransomware, com os pontos onde cada **controle defensivo** atua.
 
+![Fluxo conceitual de ransomware: cadeia de ataque e controles defensivos](../images/fluxo-ransomware.svg)
+
+> Versão em código (Mermaid) do mesmo diagrama:
+
 ```mermaid
 flowchart TB
     subgraph ATAQUE["Cadeia de Ataque"]

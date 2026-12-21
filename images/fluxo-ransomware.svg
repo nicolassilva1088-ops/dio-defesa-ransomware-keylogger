@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="680" viewBox="0 0 940 680" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e8449"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="940" height="680" fill="#ffffff"/>
+  <text x="470" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2d3d">Fluxo Ransomware — Cadeia de Ataque &#215; Controles Defensivos</text>
+
+  <text x="240" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">CADEIA DE ATAQUE</text>
+  <text x="730" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1e8449">CONTROLES DEFENSIVOS</text>
+
+  <!-- Attack nodes -->
+  <g>
+    <rect x="60" y="98" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">1. Infecção inicial</text>
+    <text x="240" y="145" text-anchor="middle" font-size="11" fill="#7b1b12">phishing / RDP exposto / download trojanizado</text>
+
+    <rect x="60" y="190" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="227" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">2. Execução e persistência</text>
+
+    <rect x="60" y="282" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">3. Reconhecimento e</text>
+    <text x="240" y="329" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">movimentação lateral</text>
+
+    <rect x="60" y="374" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">4. Exfiltração de dados</text>
+    <text x="240" y="421" text-anchor="middle" font-size="11" fill="#7b1b12">(dupla extorsão)</text>
+
+    <rect x="60" y="466" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="494" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">5. Criptografia em massa</text>
+    <text x="240" y="513" text-anchor="middle" font-size="11" fill="#7b1b12">+ exclusão de backups</text>
+
+    <rect x="60" y="558" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="595" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">6. Nota de resgate</text>
+  </g>
+
+  <!-- Attack chain arrows -->
+  <g stroke="#c0392b" stroke-width="2" marker-end="url(#arrow)" fill="none">
+    <line x1="240" y1="162" x2="240" y2="188"/>
+    <line x1="240" y1="254" x2="240" y2="280"/>
+    <line x1="240" y1="346" x2="240" y2="372"/>
+    <line x1="240" y1="438" x2="240" y2="464"/>
+    <line x1="240" y1="530" x2="240" y2="556"/>
+  </g>
+
+  <!-- Defense nodes -->
+  <g>
+    <rect x="580" y="98" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="126" text-anchor="middle" font-size="12.5" fill="#145a32">Anti-phishing, MFA,</text>
+    <text x="730" y="144" text-anchor="middle" font-size="12.5" fill="#145a32">fechar RDP</text>
+
+    <rect x="580" y="190" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="218" text-anchor="middle" font-size="12.5" fill="#145a32">EDR, allowlisting,</text>
+    <text x="730" y="236" text-anchor="middle" font-size="12.5" fill="#145a32">bloqueio de macros</text>
+
+    <rect x="580" y="282" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="310" text-anchor="middle" font-size="12.5" fill="#145a32">Segmentação de rede,</text>
+    <text x="730" y="328" text-anchor="middle" font-size="12.5" fill="#145a32">menor privilégio</text>
+
+    <rect x="580" y="374" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="410" text-anchor="middle" font-size="12.5" fill="#145a32">Egress filtering, DLP</text>
+
+    <rect x="580" y="466" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="494" text-anchor="middle" font-size="12.5" fill="#145a32">Controlled Folder Access,</text>
+    <text x="730" y="512" text-anchor="middle" font-size="12.5" fill="#145a32">canary files, backup imutável</text>
+
+    <rect x="580" y="558" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="586" text-anchor="middle" font-size="12.5" fill="#145a32">Plano de IR,</text>
+    <text x="730" y="604" text-anchor="middle" font-size="12.5" fill="#145a32">restauração de backup</text>
+  </g>
+
+  <!-- Mitigation arrows -->
+  <g stroke="#1e8449" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowG)" fill="none">
+    <line x1="420" y1="130" x2="578" y2="130"/>
+    <line x1="420" y1="222" x2="578" y2="222"/>
+    <line x1="420" y1="314" x2="578" y2="314"/>
+    <line x1="420" y1="406" x2="578" y2="406"/>
+    <line x1="420" y1="498" x2="578" y2="498"/>
+    <line x1="420" y1="590" x2="578" y2="590"/>
+  </g>
+  <g font-size="10" fill="#1e8449" text-anchor="middle">
+    <text x="499" y="124">mitigado por</text>
+    <text x="499" y="216">mitigado por</text>
+    <text x="499" y="308">mitigado por</text>
+    <text x="499" y="400">mitigado por</text>
+    <text x="499" y="492">mitigado por</text>
+    <text x="499" y="584">respondido por</text>
+  </g>
+
+  <text x="470" y="662" text-anchor="middle" font-size="11.5" fill="#555">Quanto mais cedo a cadeia é interrompida, menor o impacto. O backup imutável garante recuperação sem pagar resgate.</text>
+</svg>

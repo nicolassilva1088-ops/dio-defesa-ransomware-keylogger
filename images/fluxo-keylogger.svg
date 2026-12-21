@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="600" viewBox="0 0 940 600" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e8449"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="940" height="600" fill="#ffffff"/>
+  <text x="470" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2d3d">Fluxo Keylogger — Cadeia de Ataque &#215; Controles Defensivos</text>
+
+  <text x="240" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">CADEIA DE ATAQUE</text>
+  <text x="730" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1e8449">CONTROLES DEFENSIVOS</text>
+
+  <!-- Attack nodes -->
+  <g>
+    <rect x="60" y="98" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">1. Infecção inicial</text>
+    <text x="240" y="145" text-anchor="middle" font-size="11" fill="#7b1b12">anexo / download trojanizado</text>
+
+    <rect x="60" y="190" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">2. Registro de hook</text>
+    <text x="240" y="237" text-anchor="middle" font-size="11" fill="#7b1b12">de teclado + persistência</text>
+
+    <rect x="60" y="282" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">3. Captura de teclas</text>
+    <text x="240" y="329" text-anchor="middle" font-size="11" fill="#7b1b12">e credenciais</text>
+
+    <rect x="60" y="374" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">4. Armazenamento local</text>
+    <text x="240" y="421" text-anchor="middle" font-size="11" fill="#7b1b12">(log oculto)</text>
+
+    <rect x="60" y="466" width="360" height="64" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="240" y="494" text-anchor="middle" font-size="13" font-weight="700" fill="#7b1b12">5. Exfiltração periódica</text>
+    <text x="240" y="513" text-anchor="middle" font-size="11" fill="#7b1b12">SMTP / HTTP beaconing</text>
+  </g>
+
+  <!-- Attack chain arrows -->
+  <g stroke="#c0392b" stroke-width="2" marker-end="url(#arrow)" fill="none">
+    <line x1="240" y1="162" x2="240" y2="188"/>
+    <line x1="240" y1="254" x2="240" y2="280"/>
+    <line x1="240" y1="346" x2="240" y2="372"/>
+    <line x1="240" y1="438" x2="240" y2="464"/>
+  </g>
+
+  <!-- Defense nodes -->
+  <g>
+    <rect x="580" y="98" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="126" text-anchor="middle" font-size="12.5" fill="#145a32">Filtro de e-mail, allowlisting,</text>
+    <text x="730" y="144" text-anchor="middle" font-size="12.5" fill="#145a32">conscientização</text>
+
+    <rect x="580" y="190" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="218" text-anchor="middle" font-size="12.5" fill="#145a32">Antivírus comportamental,</text>
+    <text x="730" y="236" text-anchor="middle" font-size="12.5" fill="#145a32">baseline de persistência</text>
+
+    <rect x="580" y="282" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="310" text-anchor="middle" font-size="12.5" fill="#145a32">MFA + gerenciador de senhas</text>
+    <text x="730" y="328" text-anchor="middle" font-size="12.5" fill="#145a32">(neutraliza a captura)</text>
+
+    <rect x="580" y="374" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="402" text-anchor="middle" font-size="12.5" fill="#145a32">Monitoramento de arquivos</text>
+    <text x="730" y="420" text-anchor="middle" font-size="12.5" fill="#145a32">ocultos / Sysmon</text>
+
+    <rect x="580" y="466" width="300" height="64" rx="10" fill="#e8f6ec" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="730" y="494" text-anchor="middle" font-size="12.5" fill="#145a32">Egress filtering</text>
+    <text x="730" y="512" text-anchor="middle" font-size="12.5" fill="#145a32">(bloquear SMTP de saída)</text>
+  </g>
+
+  <!-- Mitigation arrows -->
+  <g stroke="#1e8449" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowG)" fill="none">
+    <line x1="420" y1="130" x2="578" y2="130"/>
+    <line x1="420" y1="222" x2="578" y2="222"/>
+    <line x1="420" y1="314" x2="578" y2="314"/>
+    <line x1="420" y1="406" x2="578" y2="406"/>
+    <line x1="420" y1="498" x2="578" y2="498"/>
+  </g>
+  <g font-size="10" fill="#1e8449" text-anchor="middle">
+    <text x="499" y="124">mitigado por</text>
+    <text x="499" y="216">mitigado por</text>
+    <text x="499" y="308">mitigado por</text>
+    <text x="499" y="400">mitigado por</text>
+    <text x="499" y="492">mitigado por</text>
+  </g>
+
+  <text x="470" y="575" text-anchor="middle" font-size="11.5" fill="#555">Mesmo com a senha capturada, o MFA impede o acesso e o egress filtering corta a exfiltração — defesa em camadas.</text>
+</svg>

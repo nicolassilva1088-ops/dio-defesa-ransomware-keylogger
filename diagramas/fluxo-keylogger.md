@@ -2,6 +2,10 @@
 
 Diagrama de alto nível do funcionamento de um keylogger e dos **controles defensivos** correspondentes.
 
+![Fluxo conceitual de keylogger: cadeia de ataque e controles defensivos](../images/fluxo-keylogger.svg)
+
+> Versão em código (Mermaid) do mesmo diagrama:
+
 ```mermaid
 flowchart TB
     subgraph ATAQUE["Cadeia de Ataque"]
