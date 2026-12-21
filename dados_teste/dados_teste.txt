@@ -1,0 +1,8 @@
+Arquivo de teste do laboratório.
+Conteúdo de texto comum, com baixa entropia.
+Serve para comparar com um arquivo criptografado (alta entropia)
+ao executar o scripts/detector_entropia.py.
+
+Linha de exemplo 1.
+Linha de exemplo 2.
+Linha de exemplo 3.

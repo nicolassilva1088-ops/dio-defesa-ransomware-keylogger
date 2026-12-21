@@ -1,0 +1,18 @@
+### ARQUIVO-ISCA (CANARY FILE) — NÃO MODIFICAR / NÃO APAGAR ###
+
+Este é um arquivo-sentinela de segurança. Ele existe apenas para ser monitorado.
+
+Em condições normais, NADA deveria alterá-lo. Se o conteúdo deste arquivo mudar,
+sua extensão for trocada, ou ele desaparecer, isso pode indicar atividade de
+RANSOMWARE criptografando arquivos em massa — gere um alerta imediatamente.
+
+Como monitorar:
+  - Entropia:  python ../../scripts/detector_entropia.py ./deteccao/canary
+  - Windows:   Auditoria de Objeto (Audit Object Access) sobre esta pasta
+  - Linux:     auditctl -w /caminho/para/canary -p wa -k canary_ransomware
+
+Hash de referência (SHA-256) do conteúdo original — recalcule e compare:
+  Windows PowerShell:  Get-FileHash .\NAO_APAGAR_canary.txt -Algorithm SHA256
+  Linux:               sha256sum NAO_APAGAR_canary.txt
+
+Qualquer divergência no hash = possível comprometimento.

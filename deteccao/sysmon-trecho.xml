@@ -1,0 +1,58 @@
+<!--
+  Trecho de configuração do Sysmon (Windows) — foco defensivo.
+  Integre estas regras à sua configuração completa do Sysmon.
+  Base recomendada: https://github.com/SwiftOnSecurity/sysmon-config
+  Instalação:  sysmon64.exe -accepteula -i sua-config.xml
+-->
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+
+    <!-- [ProcessCreate] Comandos de inibição de recuperação (ransomware) -->
+    <RuleGroup name="Ransomware - Inibir Recuperacao" groupRelation="or">
+      <ProcessCreate onmatch="include">
+        <CommandLine condition="contains all">vssadmin;delete;shadow</CommandLine>
+        <CommandLine condition="contains">wbadmin delete catalog</CommandLine>
+        <CommandLine condition="contains">wmic shadowcopy delete</CommandLine>
+        <CommandLine condition="contains">bcdedit</CommandLine>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- [NetworkConnect] SMTP originado por interpretadores (exfiltracao) -->
+    <RuleGroup name="Exfiltracao - SMTP por interpretador" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">python.exe</Image>
+        <Image condition="end with">pythonw.exe</Image>
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">wscript.exe</Image>
+        <Image condition="end with">cscript.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+    <RuleGroup name="Exfiltracao - Portas SMTP" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <DestinationPort condition="is">25</DestinationPort>
+        <DestinationPort condition="is">465</DestinationPort>
+        <DestinationPort condition="is">587</DestinationPort>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <!-- [FileCreate] Notas de resgate comuns -->
+    <RuleGroup name="Ransomware - Notas de resgate" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">READ_ME</TargetFilename>
+        <TargetFilename condition="contains">DECRYPT</TargetFilename>
+        <TargetFilename condition="contains">HOW_TO_RECOVER</TargetFilename>
+        <TargetFilename condition="end with">.locked</TargetFilename>
+        <TargetFilename condition="end with">.encrypted</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- [Persistencia] Chaves Run / Startup (keylogger) -->
+    <RuleGroup name="Persistencia - Run Keys" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\RunOnce</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+
+  </EventFiltering>
+</Sysmon>

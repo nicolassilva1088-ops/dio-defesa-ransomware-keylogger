@@ -1,0 +1,8 @@
+# Dependências dos scripts defensivos
+# Instale com:  pip install -r requirements.txt
+
+# verificar_processos.py — inspeção de processos e conexões de rede
+psutil>=5.9
+
+# detector_entropia.py usa apenas a biblioteca padrão (os, math, collections) —
+# nenhuma dependência externa necessária.

@@ -1,0 +1,107 @@
+# Regras Sigma — Detecção defensiva de Ransomware e Keylogger
+# Formato: https://github.com/SigmaHQ/sigma
+# Converta com: sigma convert -t <backend> regras-sigma.yml
+---
+title: Exclusao de Shadow Copies (Inibicao de Recuperacao)
+id: 7b2c1a10-0001-4a00-9000-000000000001
+status: experimental
+description: Detecta tentativa de excluir copias de sombra (VSS), comportamento tipico de ransomware antes da criptografia.
+references:
+  - https://attack.mitre.org/techniques/T1490/
+author: Projeto DIO - Defesa Ransomware/Keylogger
+date: 2026/12/20
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_vss:
+    Image|endswith:
+      - '\vssadmin.exe'
+      - '\wmic.exe'
+    CommandLine|contains|all:
+      - 'delete'
+      - 'shadow'
+  selection_wbadmin:
+    Image|endswith: '\wbadmin.exe'
+    CommandLine|contains: 'delete catalog'
+  selection_bcdedit:
+    Image|endswith: '\bcdedit.exe'
+    CommandLine|contains:
+      - 'recoveryenabled no'
+      - 'bootstatuspolicy ignoreallfailures'
+  condition: selection_vss or selection_wbadmin or selection_bcdedit
+falsepositives:
+  - Rotinas administrativas legitimas de manutencao de backup
+level: high
+tags:
+  - attack.impact
+  - attack.t1490
+---
+title: Parada de Servicos de Seguranca (Impair Defenses)
+id: 7b2c1a10-0002-4a00-9000-000000000002
+status: experimental
+description: Detecta comandos que param ou desativam servicos de antivirus/EDR.
+references:
+  - https://attack.mitre.org/techniques/T1562/001/
+author: Projeto DIO - Defesa Ransomware/Keylogger
+date: 2026/12/20
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains:
+      - 'Set-MpPreference -DisableRealtimeMonitoring $true'
+      - 'sc stop WinDefend'
+      - 'net stop'
+    CommandLine|contains:
+      - 'Defender'
+      - 'Sense'
+      - 'EDR'
+  condition: selection
+falsepositives:
+  - Manutencao autorizada por equipe de seguranca
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+---
+title: Conexao SMTP a partir de Processo Incomum (Possivel Exfiltracao)
+id: 7b2c1a10-0003-4a00-9000-000000000003
+status: experimental
+description: Detecta conexoes de saida em portas SMTP originadas por interpretadores ou binarios que normalmente nao enviam e-mail (IoC de keylogger/exfiltracao).
+references:
+  - https://attack.mitre.org/techniques/T1048/
+author: Projeto DIO - Defesa Ransomware/Keylogger
+date: 2026/12/20
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Initiated: 'true'
+    DestinationPort:
+      - 25
+      - 465
+      - 587
+  filter_mail_clients:
+    Image|endswith:
+      - '\outlook.exe'
+      - '\thunderbird.exe'
+      - '\msedge.exe'
+  suspeitos:
+    Image|endswith:
+      - '\python.exe'
+      - '\pythonw.exe'
+      - '\powershell.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+  condition: selection and suspeitos and not filter_mail_clients
+falsepositives:
+  - Scripts legitimos de envio de e-mail (ex.: automacoes autorizadas)
+level: high
+tags:
+  - attack.exfiltration
+  - attack.t1048
+  - attack.t1056.001
